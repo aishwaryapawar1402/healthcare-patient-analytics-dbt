@@ -8,27 +8,28 @@ The objective is to migrate healthcare patient data from MySQL to Amazon S3 usin
 
 ## Architecture
 
-**Data Flow:**
+**Data_Flow**
 
 ```mermaid
 flowchart TD
     A["Kaggle Healthcare Dataset"]
-    B["MySQL Database"]
-    C["AWS EC2 Ubuntu"]
-    D["AWS DMS - Full Load"]
-    E["Amazon S3"]
-    F["Snowflake Data Warehouse"]
+    B["AWS EC2 Ubuntu"]
+    C["MySQL Server"]
+    D["HealthcareDB"]
+    E["AWS DMS - Full Load"]
+    F["Amazon S3"]
+    G["Snowflake Data Warehouse"]
 
     subgraph DBT["dbt Transformation - Medallion Architecture"]
-        G["Bronze Layer"]
-        H["Silver Layer"]
-        I["Gold Layer"]
+        H["Bronze Layer"]
+        I["Silver Layer"]
+        J["Gold Layer"]
     end
 
     subgraph GOLD["Gold Data Models"]
-        J["Fact Table"]
-        K["Dimension Tables"]
-        L["One Big Table - OBT"]
+        K["Fact Table"]
+        L["Dimension Tables"]
+        M["One Big Table - OBT"]
     end
 
     A --> B
@@ -40,8 +41,9 @@ flowchart TD
     G --> H
     H --> I
     I --> J
-    I --> K
-    I --> L
+    J --> K
+    J --> L
+    J --> M
 ```
 
 ## Technologies Used
