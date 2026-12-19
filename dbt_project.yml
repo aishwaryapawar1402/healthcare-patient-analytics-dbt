@@ -1,0 +1,33 @@
+
+name: 'healthcare_patient_analytics'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'healthcare_patient_analytics'
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# files using the `{{ config(...) }}` macro.
+models:
+  healthcare_patient_analytics:
+    # Config indicated by + and applies to all files under models/example/
+    BRONZE:
+       +materialized: table
+       +schema: BRONZE
+    SILVER:
+       +materialized: table
+       +schema: SILVER
+    GOLD:
+       +materialized: table
+       +schema: GOLD

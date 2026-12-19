@@ -1,0 +1,139 @@
+
+version: 2
+
+models:
+
+  - name: silver_healthcare
+    description: "Cleaned and transformed healthcare patient data."
+
+    columns:
+      - name: RECORD_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: BILLING_STATUS
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - VALID_BILLING
+                  - NEGATIVE_BILLING
+
+  - name: dim_patient
+    description: "Patient Dimension Table."
+
+    columns:
+      - name: PATIENT_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_doctor
+    description: "Doctor Dimension Table."
+
+    columns:
+      - name: DOCTOR_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_hospital
+    description: "Hospital Dimension Table."
+
+    columns:
+      - name: HOSPITAL_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_medical
+    description: "Medical Dimension Table."
+
+    columns:
+      - name: MEDICAL_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_insurance
+    description: "Insurance Dimension Table."
+
+    columns:
+      - name: INSURANCE_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Date Dimension Table."
+
+    columns:
+      - name: DATE_KEY
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_patient_admissions
+    description: "Fact Table containing patient admission records and dimension keys."
+
+    columns:
+      - name: RECORD_ID
+        data_tests:
+          - unique
+          - not_null
+
+      - name: PATIENT_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: PATIENT_KEY
+
+      - name: DOCTOR_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_doctor')
+                field: DOCTOR_KEY
+
+      - name: HOSPITAL_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_hospital')
+                field: HOSPITAL_KEY
+
+      - name: MEDICAL_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_medical')
+                field: MEDICAL_KEY
+
+      - name: INSURANCE_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_insurance')
+                field: INSURANCE_KEY
+
+      - name: ADMISSION_DATE_KEY
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: DATE_KEY
+
+      - name: DISCHARGE_DATE_KEY
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: DATE_KEY

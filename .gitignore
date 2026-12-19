@@ -1,0 +1,17 @@
+# Python Virtual Environment
+.venv/
+
+# dbt Generated Files
+target/
+dbt_packages/
+logs/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Environment Variables
+.env
+
+# Snowflake Credentials
+profiles.yml

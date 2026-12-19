@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: healthcare_source
+    database: HEALTHCARE_DB
+    schema: STAGING
+    tables:
+      - name: HEALTHCARE_RAW
