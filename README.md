@@ -10,6 +10,7 @@ The objective is to migrate healthcare patient data from MySQL to Amazon S3 usin
 
 **Data Flow:**
 
+```mermaid
 flowchart TD
     A["Kaggle Healthcare Dataset"]
     B["MySQL Database"]
@@ -41,7 +42,7 @@ flowchart TD
     I --> J
     I --> K
     I --> L
-
+```
 
 ## Technologies Used
 
